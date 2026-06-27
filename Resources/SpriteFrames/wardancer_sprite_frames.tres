@@ -1,0 +1,59 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://gh1iypv3outo"]
+
+[ext_resource type="Texture2D" uid="uid://3xftuqjdxene" path="res://Assets/Sprite Sheets/Wardancer/wardancer-idle.png" id="1_rjssi"]
+[ext_resource type="Texture2D" uid="uid://bku4n4lxu5oqs" path="res://Assets/Sprite Sheets/Wardancer/wardancer-run.png" id="2_38ib1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lva3q"]
+atlas = ExtResource("1_rjssi")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bcehn"]
+atlas = ExtResource("1_rjssi")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ms0jv"]
+atlas = ExtResource("2_38ib1")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e00if"]
+atlas = ExtResource("2_38ib1")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dql0v"]
+atlas = ExtResource("2_38ib1")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ff4s"]
+atlas = ExtResource("2_38ib1")
+region = Rect2(96, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_lva3q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bcehn")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ms0jv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e00if")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dql0v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ff4s")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 6.0
+}]

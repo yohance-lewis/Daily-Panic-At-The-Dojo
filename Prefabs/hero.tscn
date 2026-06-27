@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cf14jbrg2lvbx"]
+
+[ext_resource type="Script" uid="uid://blmhnlkjxpy4w" path="res://Scripts/Heroes/hero.gd" id="1_fva7k"]
+[ext_resource type="SpriteFrames" uid="uid://b5x61prxpib82" path="res://Resources/SpriteFrames/flametongue_sprite_frames.tres" id="1_n0q3l"]
+
+[node name="Hero" type="Node2D" unique_id=1556119778 node_paths=PackedStringArray("hero_sprite")]
+script = ExtResource("1_fva7k")
+hero_sprite = NodePath("HeroSprite")
+
+[node name="HeroSprite" type="AnimatedSprite2D" parent="." unique_id=337733902]
+sprite_frames = ExtResource("1_n0q3l")
+animation = &"idle"

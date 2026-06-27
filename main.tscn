@@ -1,3 +1,20 @@
 [gd_scene format=3 uid="uid://cbquyc0cr8l1g"]
 
+[ext_resource type="Script" uid="uid://bnhi375pw22yn" path="res://main.gd" id="1_ig7tw"]
+
 [node name="Main" type="Node2D" unique_id=1101851529]
+script = ExtResource("1_ig7tw")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1357658310]
+
+[node name="HeroSelectionMenu" type="OptionButton" parent="CanvasLayer" unique_id=424360006]
+offset_right = 32.0
+offset_bottom = 20.0
+search_bar_enabled = true
+item_count = 2
+popup/item_0/text = "Flametogue"
+popup/item_0/id = 0
+popup/item_1/text = "Wardancer"
+popup/item_1/id = 1
+
+[node name="Heroes" type="Node2D" parent="." unique_id=1382090662]

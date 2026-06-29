@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bu566bxj6ty23"]
+
+[ext_resource type="Script" uid="uid://demlhpoa01akj" path="res://hero_selector.gd" id="1_gnlrl"]
+
+[node name="HeroSelector" type="Button" unique_id=1484405550]
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("1_gnlrl")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

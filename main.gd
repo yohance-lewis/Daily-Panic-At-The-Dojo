@@ -1,28 +1,21 @@
 extends Node2D
 
-var hero_menu: OptionButton
-var is_mouse_on_ui: bool =  false
-var selected_archetype: int
-var hero_prefab: PackedScene
+class_name Main
 
-func _ready() -> void:
-	hero_menu = $CanvasLayer/HeroSelectionMenu
-	hero_menu.item_selected.connect(on_hero_selected)
-	hero_menu.mouse_entered.connect(on_mouse_entered)
-	hero_menu.mouse_exited.connect(on_mouse_exited)
-	hero_prefab = load(PrefabDatabase.hero_prefab_path)
+static var _singleton: Main = null
+static var INSTANCE: Main:
+	get:
+		return _singleton
+
+@export var selected_hero: Hero
+signal selected_hero_changed
+
+func _init() -> void:
+	if INSTANCE == null:
+		_singleton = self
+		
+
+func set_selected_hero(selected_hero: Hero) ->void:
+	self.selected_hero = selected_hero
+	selected_hero_changed.emit(selected_hero)
 	
-func on_hero_selected(index: int) -> void:
-	selected_archetype = index
-	
-func on_mouse_entered() -> void:
-	is_mouse_on_ui = true
-	
-func on_mouse_exited() -> void:
-	is_mouse_on_ui = false
-	
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("click") and not is_mouse_on_ui:
-		var new_hero: Hero = hero_prefab.instantiate()
-		new_hero.set_up(selected_archetype, get_local_mouse_position())
-		$Heroes.add_child(new_hero)

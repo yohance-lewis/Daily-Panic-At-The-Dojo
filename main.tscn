@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bnhi375pw22yn" path="res://main.gd" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://bu566bxj6ty23" path="res://Prefabs/hero_selector.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://cf14jbrg2lvbx" path="res://Prefabs/hero.tscn" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://cubwu1rabpvx1" path="res://camera_controller.gd" id="4_1bvp3"]
 
 [node name="Main" type="Node2D" unique_id=1101851529]
 script = ExtResource("1_ig7tw")
@@ -38,3 +39,10 @@ position = Vector2(73, 85)
 [node name="Hero2" parent="Heroes" unique_id=1753436498 instance=ExtResource("3_h2yge")]
 position = Vector2(118, 37)
 archetype = 1
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1704396713]
+limit_smoothed = true
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+script = ExtResource("4_1bvp3")
+pan_speed = 450.0

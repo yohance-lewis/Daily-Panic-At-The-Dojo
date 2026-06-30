@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cbquyc0cr8l1g"]
+
+[ext_resource type="Script" uid="uid://bnhi375pw22yn" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bu566bxj6ty23" path="res://Prefabs/hero_selector.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://cf14jbrg2lvbx" path="res://Prefabs/hero.tscn" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://cubwu1rabpvx1" path="res://camera_controller.gd" id="4_1bvp3"]
+
+[node name="Main" type="Node2D" unique_id=1101851529]
+script = ExtResource("1_ig7tw")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1357658310]
+
+[node name="HeroSelectionMenu" type="OptionButton" parent="CanvasLayer" unique_id=424360006]
+visible = false
+offset_right = 32.0
+offset_bottom = 20.0
+search_bar_enabled = true
+item_count = 2
+popup/item_0/text = "Flametogue"
+popup/item_0/id = 0
+popup/item_1/text = "Wardancer"
+popup/item_1/id = 1
+
+[node name="HeroSelector" parent="CanvasLayer" unique_id=1484405550 node_paths=PackedStringArray("selected_hero") instance=ExtResource("2_0xm2m")]
+text = "Hero 1"
+selected_hero = NodePath("../../Heroes/Hero")
+
+[node name="HeroSelector2" parent="CanvasLayer" unique_id=1100202689 node_paths=PackedStringArray("selected_hero") instance=ExtResource("2_0xm2m")]
+offset_top = 33.0
+offset_bottom = 41.0
+text = "Hero 2"
+selected_hero = NodePath("../../Heroes/Hero2")
+
+[node name="Heroes" type="Node2D" parent="." unique_id=1382090662]
+
+[node name="Hero" parent="Heroes" unique_id=1556119778 instance=ExtResource("3_h2yge")]
+position = Vector2(73, 85)
+
+[node name="Hero2" parent="Heroes" unique_id=1753436498 instance=ExtResource("3_h2yge")]
+position = Vector2(118, 37)
+archetype = 1
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1704396713]
+limit_smoothed = true
+script = ExtResource("4_1bvp3")

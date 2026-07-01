@@ -2,16 +2,39 @@
 
 [ext_resource type="Script" uid="uid://bnhi375pw22yn" path="res://main.gd" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://bu566bxj6ty23" path="res://Prefabs/hero_selector.tscn" id="2_0xm2m"]
+[ext_resource type="TileSet" uid="uid://cogvctjaps1ji" path="res://Resources/TileSets/basic_tile_set.tres" id="2_7mycd"]
+[ext_resource type="Script" uid="uid://cgrn11m8f1j8c" path="res://Scripts/Map/map_manager.gd" id="2_272bh"]
+[ext_resource type="Script" uid="uid://c88m0vbliikup" path="res://Scripts/Map/map.gd" id="2_lquwl"]
 [ext_resource type="PackedScene" uid="uid://cf14jbrg2lvbx" path="res://Prefabs/hero.tscn" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://cubwu1rabpvx1" path="res://camera_controller.gd" id="4_1bvp3"]
+
+[sub_resource type="Resource" id="Resource_272bh"]
+script = ExtResource("2_lquwl")
+metadata/_custom_type_script = "uid://c88m0vbliikup"
 
 [node name="Main" type="Node2D" unique_id=1101851529]
 script = ExtResource("1_ig7tw")
 
+[node name="MapManager" type="Node2D" parent="." unique_id=1793972551 node_paths=PackedStringArray("map_tile_map", "hero_menu", "hero_manager")]
+script = ExtResource("2_272bh")
+map_tile_map = NodePath("MapTileMap")
+map = SubResource("Resource_272bh")
+hero_menu = NodePath("../CanvasLayer/HeroSelectionMenu")
+hero_manager = NodePath("../Heroes")
+
+[node name="MapTileMap" type="TileMapLayer" parent="MapManager" unique_id=1344512571]
+tile_set = ExtResource("2_7mycd")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1704396713]
+limit_smoothed = true
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+script = ExtResource("4_1bvp3")
+pan_speed = 450.0
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1357658310]
 
 [node name="HeroSelectionMenu" type="OptionButton" parent="CanvasLayer" unique_id=424360006]
-visible = false
 offset_right = 32.0
 offset_bottom = 20.0
 search_bar_enabled = true
@@ -22,10 +45,12 @@ popup/item_1/text = "Wardancer"
 popup/item_1/id = 1
 
 [node name="HeroSelector" parent="CanvasLayer" unique_id=1484405550 node_paths=PackedStringArray("selected_hero") instance=ExtResource("2_0xm2m")]
+visible = false
 text = "Hero 1"
 selected_hero = NodePath("../../Heroes/Hero")
 
 [node name="HeroSelector2" parent="CanvasLayer" unique_id=1100202689 node_paths=PackedStringArray("selected_hero") instance=ExtResource("2_0xm2m")]
+visible = false
 offset_top = 33.0
 offset_bottom = 41.0
 text = "Hero 2"
@@ -39,10 +64,3 @@ position = Vector2(73, 85)
 [node name="Hero2" parent="Heroes" unique_id=1753436498 instance=ExtResource("3_h2yge")]
 position = Vector2(118, 37)
 archetype = 1
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1704396713]
-limit_smoothed = true
-position_smoothing_enabled = true
-position_smoothing_speed = 8.0
-script = ExtResource("4_1bvp3")
-pan_speed = 450.0

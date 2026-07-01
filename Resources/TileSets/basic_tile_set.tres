@@ -1,0 +1,21 @@
+[gd_resource type="TileSet" format=3 uid="uid://cogvctjaps1ji"]
+
+[ext_resource type="Texture2D" uid="uid://bsju4bid5k0y2" path="res://Assets/Tiles/basic_hexes.png" id="1_pfl3g"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_66b47"]
+texture = ExtResource("1_pfl3g")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+
+[resource]
+tile_shape = 3
+tile_layout = 2
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_66b47")

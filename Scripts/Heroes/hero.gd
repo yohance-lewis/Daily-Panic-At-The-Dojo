@@ -8,3 +8,8 @@ class_name Hero
 	
 func _ready() -> void:
 	hero_sprite.sprite_frames = load(ArchetypeDatabase.archetype_sprite_frames[archetype])
+
+func set_up(archetype: ArchetypeDatabase.Archetypes, position: Vector2i) -> void:
+	self.archetype = archetype
+	self.position = position
+	

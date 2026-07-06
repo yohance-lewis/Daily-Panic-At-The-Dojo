@@ -4,23 +4,18 @@
 [ext_resource type="PackedScene" uid="uid://bu566bxj6ty23" path="res://Prefabs/hero_selector.tscn" id="2_0xm2m"]
 [ext_resource type="TileSet" uid="uid://cogvctjaps1ji" path="res://Resources/TileSets/basic_tile_set.tres" id="2_7mycd"]
 [ext_resource type="Script" uid="uid://cgrn11m8f1j8c" path="res://Scripts/Map/map_manager.gd" id="2_272bh"]
-[ext_resource type="Script" uid="uid://c88m0vbliikup" path="res://Scripts/Map/map.gd" id="2_lquwl"]
 [ext_resource type="PackedScene" uid="uid://cf14jbrg2lvbx" path="res://Prefabs/hero.tscn" id="3_h2yge"]
-[ext_resource type="Script" uid="uid://cubwu1rabpvx1" path="res://camera_controller.gd" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://cubwu1rabpvx1" path="res://Scripts/Utilities/camera_controller.gd" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://dgpnm4fw6qtjk" path="res://Scripts/Heroes/team.gd" id="7_5vw27"]
+[ext_resource type="Script" uid="uid://pcmqn3fx3o5w" path="res://Scripts/Heroes/hero_manager.gd" id="7_272bh"]
 
-[sub_resource type="Resource" id="Resource_272bh"]
-script = ExtResource("2_lquwl")
-metadata/_custom_type_script = "uid://c88m0vbliikup"
-
-[node name="Main" type="Node2D" unique_id=1101851529]
+[node name="Main" type="Node2D" unique_id=1101851529 node_paths=PackedStringArray("teams")]
 script = ExtResource("1_ig7tw")
+teams = [NodePath("Heroes/Red"), NodePath("Heroes/Blue")]
 
-[node name="MapManager" type="Node2D" parent="." unique_id=1793972551 node_paths=PackedStringArray("map_tile_map", "hero_menu", "hero_manager")]
+[node name="MapManager" type="Node2D" parent="." unique_id=1793972551 node_paths=PackedStringArray("map_tile_map")]
 script = ExtResource("2_272bh")
 map_tile_map = NodePath("MapTileMap")
-map = SubResource("Resource_272bh")
-hero_menu = NodePath("../CanvasLayer/HeroSelectionMenu")
-hero_manager = NodePath("../Heroes")
 
 [node name="MapTileMap" type="TileMapLayer" parent="MapManager" unique_id=1344512571]
 tile_set = ExtResource("2_7mycd")
@@ -44,23 +39,52 @@ popup/item_0/id = 0
 popup/item_1/text = "Wardancer"
 popup/item_1/id = 1
 
-[node name="HeroSelector" parent="CanvasLayer" unique_id=1484405550 node_paths=PackedStringArray("selected_hero") instance=ExtResource("2_0xm2m")]
+[node name="TeamSelectionMenu" type="OptionButton" parent="CanvasLayer" unique_id=1066293207]
+offset_left = 567.0
+offset_right = 634.0
+offset_bottom = 31.0
+search_bar_enabled = true
+item_count = 2
+popup/item_0/text = "Red"
+popup/item_0/id = 0
+popup/item_1/text = "Blue"
+popup/item_1/id = 1
+
+[node name="HeroSelector" parent="CanvasLayer" unique_id=1484405550 instance=ExtResource("2_0xm2m")]
 visible = false
 text = "Hero 1"
-selected_hero = NodePath("../../Heroes/Hero")
 
-[node name="HeroSelector2" parent="CanvasLayer" unique_id=1100202689 node_paths=PackedStringArray("selected_hero") instance=ExtResource("2_0xm2m")]
+[node name="HeroSelector2" parent="CanvasLayer" unique_id=1100202689 instance=ExtResource("2_0xm2m")]
 visible = false
 offset_top = 33.0
 offset_bottom = 41.0
 text = "Hero 2"
-selected_hero = NodePath("../../Heroes/Hero2")
 
-[node name="Heroes" type="Node2D" parent="." unique_id=1382090662]
+[node name="Heroes" type="Node2D" parent="." unique_id=1382090662 node_paths=PackedStringArray("hero_menu", "team_menu", "current_team")]
+script = ExtResource("7_272bh")
+placement_mode = false
+hero_menu = NodePath("../CanvasLayer/HeroSelectionMenu")
+team_menu = NodePath("../CanvasLayer/TeamSelectionMenu")
+current_team = NodePath("Red")
 
-[node name="Hero" parent="Heroes" unique_id=1556119778 instance=ExtResource("3_h2yge")]
-position = Vector2(73, 85)
+[node name="Red" type="Node2D" parent="Heroes" unique_id=1052178141]
+script = ExtResource("7_5vw27")
+color = Color(1, 0, 0, 1)
 
-[node name="Hero2" parent="Heroes" unique_id=1753436498 instance=ExtResource("3_h2yge")]
-position = Vector2(118, 37)
+[node name="Flametongue" parent="Heroes/Red" unique_id=1556119778 instance=ExtResource("3_h2yge")]
+position = Vector2(18, 145)
+
+[node name="Wardancer" parent="Heroes/Red" unique_id=1726282133 instance=ExtResource("3_h2yge")]
+position = Vector2(219, 104)
+archetype = 1
+
+[node name="Blue" type="Node2D" parent="Heroes" unique_id=1813600389]
+script = ExtResource("7_5vw27")
+color = Color(0, 0, 1, 1)
+
+[node name="Flametongue" parent="Heroes/Blue" unique_id=1106974927 instance=ExtResource("3_h2yge")]
+position = Vector2(223, 46)
+
+[node name="Wardancer" parent="Heroes/Blue" unique_id=324813431 instance=ExtResource("3_h2yge")]
+position = Vector2(47, 64)
 archetype = 1

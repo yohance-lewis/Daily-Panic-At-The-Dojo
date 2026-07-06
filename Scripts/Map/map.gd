@@ -3,9 +3,9 @@ extends Resource
 class_name Map
 
 var spaces_on_map: Dictionary[Vector2i, SpaceData]
-@export var dimensions: Array[int] = [8,8,8]
-
-func _init()-> void:
+var dimensions: Array[int]
+func setup(dimensions: Array[int])-> void:
+	self.dimensions = dimensions
 	spaces_on_map = {}
 	var q := dimensions[0]
 	var r := dimensions[1]
@@ -24,20 +24,28 @@ func _init()-> void:
 		if y >= s - 1:
 			num_rows -= 1
 	#add_all_neighbors()
-
+	SignalManager.hero_created.connect(_on_hero_created)
+	SignalManager.map_created.emit(self)
 	
 #func create_debug_objects(prefab: PackedScene, parent: Node, tile_map_layer: TileMapLayer) -> void:
 	#for hex in tiles_on_map:
 		#var prefab_node = prefab.instantiate()
 		#prefab_node.position = tile_map_layer.map_to_local(hex)
 		#parent.add_child(prefab_node)
-			
+
+func _on_hero_created(hero, space):
+	add_hero(hero, space)
+	
 func build_row(starting_position: Vector2i, length: int) -> void:
 	for i in length:
 		var new_hex: Vector2i = starting_position + HexUtilities.NEIGHBORS[HexUtilities.DIRECTION.EAST] * i
 		spaces_on_map[new_hex]= SpaceData.new(new_hex)
 		
-		
+func is_space_on_map(space: Vector2i) -> bool:
+	return space in spaces_on_map.keys()
+	
+func space_has_hero(space: Vector2i) -> bool:
+	return spaces_on_map[space].has_hero()
 #func add_all_neighbors() -> void:
 	#for hex in tiles_on_map:
 		#add_neighbor(hex, tiles_on_map[hex])
@@ -49,6 +57,9 @@ func build_row(starting_position: Vector2i, length: int) -> void:
 		#
 func get_all_hexes() -> Array[Vector2i]:
 	return spaces_on_map.keys()
+
+func add_hero(hero: Hero, space: Vector2i) -> void:
+	spaces_on_map[space].add_hero(hero)
 #
 #func get_neighbors(hex: Vector2i) -> Array[Vector2i]:
 	#return tiles_on_map[hex].get_neighbors()

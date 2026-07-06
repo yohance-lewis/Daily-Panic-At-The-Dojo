@@ -6,6 +6,14 @@
 [ext_resource type="Texture2D" uid="uid://cdabwi8akrjen" path="res://Assets/Misc/SelectionHaloGreen.png" id="2_jc1l3"]
 [ext_resource type="Texture2D" uid="uid://dys8chvbdkd5n" path="res://Assets/Misc/SelectionHaloBlue.png" id="4_fvhx2"]
 [ext_resource type="Texture2D" uid="uid://h6c4x52tck10" path="res://Assets/Misc/SelectionHaloRed.png" id="5_geiov"]
+[ext_resource type="Shader" uid="uid://c361d17f28we3" path="res://Resources/Shaders/outline.gdshader" id="6_fvhx2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_272bh"]
+resource_local_to_scene = true
+shader = ExtResource("6_fvhx2")
+shader_parameter/clr = Color(1, 0, 0, 0)
+shader_parameter/type = 1
+shader_parameter/thickness = 1.0
 
 [node name="Hero" type="Node2D" unique_id=1556119778 node_paths=PackedStringArray("hero_sprite")]
 script = ExtResource("1_fva7k")
@@ -31,6 +39,7 @@ visible = false
 texture = ExtResource("5_geiov")
 
 [node name="HeroSprite" type="AnimatedSprite2D" parent="." unique_id=337733902]
+material = SubResource("ShaderMaterial_272bh")
 position = Vector2(0, -6)
 sprite_frames = ExtResource("1_n0q3l")
 animation = &"idle"
